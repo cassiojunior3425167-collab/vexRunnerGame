@@ -1,0 +1,25 @@
+{
+ "routes": [
+  {
+   "src": "/(.*)",
+   "has": [
+    {
+     "type": "header",
+     "key": "user-agent",
+     "value": ".*(GPTBot|ChatGPT-User|OAI-SearchBot|ClaudeBot|Claude-User|Claude-SearchBot|anthropic-ai|CCBot|Google-Extended|PerplexityBot|Perplexity-User|Bytespider|Amazonbot|meta-externalagent|cohere-ai|HeadlessChrome).*"
+    }
+   ],
+   "status": 403
+  },
+  {
+   "src": "/(.*)",
+   "headers": {
+    "X-Robots-Tag": "noai, noimageai"
+   },
+   "continue": true
+  },
+  {
+   "handle": "filesystem"
+  }
+ ]
+}
